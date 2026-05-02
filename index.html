@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ✅ FIX 1: Removed broken <tital> tag, removed all duplicate meta tags -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAR Industries — Parent Company</title>
+
+  <!-- SEO -->
+  <meta name="description" content="MAR Industries is a multi-industry parent company in agriculture, healthcare, fashion and technology based in Assam, India.">
+  <meta name="keywords" content="MAR Industries, Fresh Agro Veda, Rohman Pharmacy, MAR Tech, TimeFlies Fashion, Assam startup, India business, Md Ataur Rohman">
+  <meta name="author" content="Md Ataur Rohman">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#C9A84C">
+
+  <!-- Open Graph (WhatsApp / Facebook previews) -->
+  <!-- ✅ FIX: Added og:image and og:url -->
+  <meta property="og:title" content="MAR Industries">
+  <meta property="og:description" content="Building businesses across agriculture, healthcare, fashion & technology">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/logo.png">
+  <meta property="og:url" content="https://marindustries.in">
+
+  <!-- Favicon -->
+  <!-- ✅ FIX: Added type attribute -->
+  <link rel="icon" href="images/logo.png" type="image/png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --dark: #0A0A0A;
+    --darker: #050505;
+    --text: #E8E4DC;
+    --muted: #888;
+    --card-bg: #111111;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--darker);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(5,5,5,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ✅ FIX: Hamburger menu — moved outside media query so it's always defined */
+  .menu-toggle {
+    display: none;
+    font-size: 1.6rem;
+    color: var(--gold);
+    cursor: pointer;
+    background: none;
+    border: none;
+    line-height: 1;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 60px 100px;
+  }
+
+  .hero-orb {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  .hero-orb2 {
+    position: absolute;
+    width: 900px; height: 900px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 60%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 8s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.08); }
+  }
+
+  .hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 560px;
+    margin: 0 auto 48px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+
+  .hero-divider {
+    width: 80px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+    opacity: 0;
+    animation: fadeIn 1s 0.8s forwards;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    padding: 16px 44px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .hero-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateX(-100%);
+    transition: transform 0.4s;
+    z-index: -1;
+  }
+
+  .hero-cta:hover { color: var(--dark); }
+  .hero-cta:hover::before { transform: translateX(0); }
+
+  .hero-cta.filled {
+    background: var(--gold);
+    color: var(--dark);
+  }
+  .hero-cta.filled::before { background: var(--gold-light); }
+  .hero-cta.filled:hover { color: var(--dark); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s 1.4s forwards;
+  }
+
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    animation: scrollAnim 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollAnim {
+    0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+    50%  { opacity: 1; transform: scaleY(1); }
+    100% { opacity: 0; transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 120px 60px; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  .section-body {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-section {
+    padding: 30px 0;
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(201,168,76,0.03);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .marquee-item span { color: var(--gold); }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 480px;
+  }
+
+  .about-box {
+    position: absolute;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+  }
+
+  .about-box-main {
+    inset: 0 0 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-box-accent {
+    width: 120px; height: 120px;
+    top: -20px; left: 0;
+    background: var(--gold);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--dark);
+    line-height: 1;
+  }
+
+  .about-inner-text {
+    text-align: center;
+    padding: 40px;
+  }
+
+  .about-inner-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .about-inner-text p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .about-bottom-box {
+    bottom: -20px; right: -20px;
+    width: 180px; height: 70px;
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .about-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 48px;
+  }
+
+  .stat { flex: 1; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── FOUNDER ── */
+  .founder-section {
+    padding: 100px 60px;
+    text-align: center;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .founder-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    margin-top: 20px;
+  }
+
+  /* ── COMPANIES ── */
+  .companies-section {
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .companies-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 80px;
+  }
+
+  .companies-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--border);
+  }
+
+  /* ✅ FIX: company-card styled for both <div> and <a> tags */
+  .company-card {
+    background: var(--darker);
+    padding: 60px 50px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.4s;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .company-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height 0.4s;
+  }
+
+  .company-card:hover { background: var(--card-bg); }
+  .company-card:hover::before { height: 100%; }
+
+  .company-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.06);
+    position: absolute;
+    top: 20px; right: 30px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* ✅ FIX: company-icon properly styled as a class */
+  .company-icon {
+    width: 60px; height: 60px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    font-size: 1.6rem;
+    overflow: hidden;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .company-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .company-card:hover .company-icon {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  .coming-soon-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: rgba(201,168,76,0.12);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 3px 10px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  .company-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+
+  .company-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+
+  .company-tag {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── VISION ── */
+  .vision {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .vision-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .vision-item {
+    padding: 36px 32px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    transition: border-color 0.3s;
+  }
+
+  .vision-item:hover { border-color: var(--gold); }
+
+  .vision-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .vision-item p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .vision-item .vi-icon {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+  }
+
+  /* ── STATS ── */
+  .stats-section {
+    padding: 80px 60px;
+    text-align: center;
+    background: var(--darker);
+    border-top: 1px solid var(--border);
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stats-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--gold);
+    font-weight: 900;
+  }
+
+  .stats-item p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 6px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: linear-gradient(135deg, #0A0A0A 0%, #111 100%);
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .contact-detail-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .contact-detail-value {
+    color: var(--text);
+    font-size: 1rem;
+  }
+
+  .contact-detail-value a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .contact-detail-value a:hover { color: var(--gold); }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-field label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+    resize: none;
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus,
+  .form-field select:focus { border-color: var(--gold); }
+
+  .form-field select option { background: #111; }
+
+  .btn-submit {
+    padding: 18px 40px;
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s, transform 0.2s;
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+
+  .btn-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── SOCIAL SIDEBAR ── */
+  .social-sidebar {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .social-sidebar::before,
+  .social-sidebar::after {
+    content: '';
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+  }
+  .social-sidebar::after {
+    background: linear-gradient(to top, transparent, var(--gold));
+  }
+
+  .social-btn {
+    width: 38px; height: 38px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--muted);
+    transition: all 0.3s;
+    background: rgba(10,10,10,0.8);
+    backdrop-filter: blur(6px);
+    position: relative;
+  }
+
+  .social-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.08);
+    transform: translateX(-3px);
+  }
+
+  .social-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+  .social-btn .tooltip {
+    position: absolute;
+    right: 48px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(6px);
+    transition: all 0.25s;
+  }
+
+  .social-btn:hover .tooltip { opacity: 1; transform: translateX(0); }
+
+  /* ── SOCIAL STRIP ── */
+  .social-strip {
+    padding: 60px;
+    border-top: 1px solid var(--border);
+    background: var(--card-bg);
+  }
+
+  .social-strip-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .social-strip h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  .social-strip p { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+
+  .social-icons-row { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .social-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+    background: transparent;
+  }
+
+  .social-pill:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.06);
+    transform: translateY(-2px);
+  }
+
+  .social-pill svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 50px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .footer-links { display: flex; gap: 32px; }
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy { color: #444; font-size: 0.78rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .social-sidebar { display: none; }
+
+    nav { padding: 20px 24px; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 72px; left: 0; right: 0;
+      background: rgba(10,10,10,0.98);
+      flex-direction: column;
+      padding: 24px 24px 32px;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-links.active { display: flex; }
+    .menu-toggle { display: block; }
+
+    section { padding: 80px 24px; }
+    .hero { padding: 100px 24px 80px; }
+    .about { grid-template-columns: 1fr; gap: 60px; }
+    .about-visual { height: 300px; }
+    .companies-grid { grid-template-columns: 1fr; }
+    .vision { grid-template-columns: 1fr; gap: 40px; }
+    .vision-right { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 50px; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-stats { flex-direction: column; gap: 24px; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .social-strip { padding: 40px 24px; }
+    .stats-row { gap: 40px; }
+    .founder-section { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="home">
+  <a href="#home" class="nav-logo">MAR <span style="font-size:0.65em;letter-spacing:0.2em;font-weight:400">INDUSTRIES</span></a>
+  <!-- ✅ FIX: hamburger button now exists in HTML -->
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" onclick="closeMenu()">About</a></li>
+    <li><a href="#companies" onclick="closeMenu()">Companies</a></li>
+    <li><a href="#vision" onclick="closeMenu()">Vision</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- SOCIAL SIDEBAR -->
+<div class="social-sidebar">
+  <a class="social-btn" href="#" target="_blank" rel="noopener noreferrer">
+    <span class="tooltip">Facebook</span>
+    <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+  </a>
+  <!-- ✅ Kept your real Instagram link -->
+  <a class="social-btn" href="https://instagram.com/mar.in.co" target="_blank" rel="noopener noreferrer">
+    <span class="tooltip">Instagram</span>
+    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2" stroke="currentColor" fill="none"/></svg>
+  </a>
+  <a class="social-btn" href="#" target="_blank" rel="noopener noreferrer">
+    <span class="tooltip">X / Twitter</span>
+    <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+  </a>
+  <a class="social-btn" href="#" target="_blank" rel="noopener noreferrer">
+    <span class="tooltip">LinkedIn</span>
+    <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+  </a>
+  <a class="social-btn" href="#" target="_blank" rel="noopener noreferrer">
+    <span class="tooltip">YouTube</span>
+    <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.4 19.54C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="var(--darker)"/></svg>
+  </a>
+  <a class="social-btn" href="mailto:mareducation01@gmail.com" target="_blank" rel="noopener noreferrer">
+    <span class="tooltip">Email Us</span>
+    <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+  </a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb2"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">The House of Ventures</p>
+    <h1 class="hero-title">
+      MAR<br><span style="font-size:0.45em;letter-spacing:0.3em;color:var(--gold);font-weight:400">INDUSTRIES</span>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">A visionary parent company building transformative businesses across agriculture, healthcare, fashion & technology.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="#companies" class="hero-cta">View Companies</a>
+      <a href="#contact" class="hero-cta filled">Start Partnership</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">Fresh Agro Veda <span>◆</span></div>
+    <div class="marquee-item">Rohman Pharmacy <span>◆</span></div>
+    <div class="marquee-item">TimeFlies Fashion <span>◆</span></div>
+    <div class="marquee-item">MAR Tech <span>◆</span></div>
+    <div class="marquee-item">Agriculture &amp; Wellness <span>◆</span></div>
+    <div class="marquee-item">Innovation &amp; Growth <span>◆</span></div>
+    <div class="marquee-item">Nagaon · Assam · India <span>◆</span></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="marquee-item">Fresh Agro Veda <span>◆</span></div>
+    <div class="marquee-item">Rohman Pharmacy <span>◆</span></div>
+    <div class="marquee-item">TimeFlies Fashion <span>◆</span></div>
+    <div class="marquee-item">MAR Tech <span>◆</span></div>
+    <div class="marquee-item">Agriculture &amp; Wellness <span>◆</span></div>
+    <div class="marquee-item">Innovation &amp; Growth <span>◆</span></div>
+    <div class="marquee-item">Nagaon · Assam · India <span>◆</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div class="about-visual">
+      <div class="about-box about-box-main">
+        <div class="about-inner-text">
+          <h3>Est. 2024</h3>
+          <p>Rooted in purpose,<br>built for impact — MAR Industries unites four powerful industries under one roof.</p>
+        </div>
+      </div>
+      <div class="about-box about-box-accent">
+        <span class="about-big-num">4</span>
+      </div>
+      <div class="about-box about-bottom-box">Ventures</div>
+    </div>
+    <div class="about-text">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">One Parent.<br>Many Pillars.</h2>
+      <p class="section-body">MAR Industries is a diversified holding company with a bold mission — to build category-defining businesses that improve lives. From farm to pharmacy, from runway to cloud, we invest in ventures that matter.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Active Companies</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Growth Potential</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2024</div>
+          <div class="stat-label">Founded</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<div class="founder-section">
+  <p class="section-label">Leadership</p>
+  <h2 class="section-title">Founder &amp; Visionary</h2>
+  <p style="max-width:600px; margin:20px auto; color:var(--muted); font-size:1rem; line-height:1.8;">
+    MAR Industries was founded with a vision to build impactful, community-driven businesses across India — from the heart of Assam to the national stage.
+  </p>
+  <div class="founder-name">Md Ataur Rohman</div>
+  <p style="color:var(--muted); margin-top:8px; font-size:0.85rem; letter-spacing:0.1em;">Location-Assam,India </p>
+</div>
+
+<!-- COMPANIES -->
+<section class="companies-section" id="companies">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="companies-header">
+      <p class="section-label">Our Portfolio</p>
+      <h2 class="section-title">The Companies</h2>
+      <p style="color:var(--muted); font-size:1rem; line-height:1.7; margin-top:16px;">Four distinct businesses, one shared DNA — excellence, integrity, and impact.</p>
+    </div>
+    <div class="companies-grid">
+
+      <!-- ✅ FIX: All 4 cards have correct HTML — proper class names, img alt inside tag, matching open/close tags -->
+
+      <!-- Company 1 -->
+      <a href="companies/fresh-agro-veda.html" class="company-card">
+        <div class="company-num">01</div>
+        <div class="company-icon">
+          <img src="images/agro-logo.png" alt="Fresh Agro Veda Logo" loading="lazy">
+        </div>
+        <h3 class="company-name">Fresh Agro Veda <span class="coming-soon-badge">Soon</span></h3>
+        <p class="company-desc">Bridging the ancient wisdom of Ayurveda with modern agricultural practices. We deliver fresh, organically cultivated produce and herbal products that nourish communities from the ground up.</p>
+        <span class="company-tag">Agriculture · Wellness</span>
+      </a>
+
+      <!-- Company 2 -->
+      <a href="companies/rohman-pharmacy.html" class="company-card">
+        <div class="company-num">02</div>
+        <div class="company-icon">
+          <img src="images/pharmacy-logo.png" alt="Rohman Pharmacy Logo" loading="lazy">
+        </div>
+        <h3 class="company-name">Rohman Pharmacy <span class="coming-soon-badge">Soon</span></h3>
+        <p class="company-desc">Trusted healthcare at your doorstep. Rohman Pharmacy delivers reliable pharmaceutical products and health consultations, making quality medicine accessible and affordable for all.</p>
+        <span class="company-tag">Healthcare · Pharmacy</span>
+      </a>
+
+      <!-- Company 3 -->
+      <a href="https://timefliesfashon.in" class="company-card" target="_blank" rel="noopener noreferrer">
+        <div class="company-num">03</div>
+        <div class="company-icon">
+          <img src="images/fashion-logo.png" alt="TimeFlies Fashion Logo" loading="lazy">
+        </div>
+        <h3 class="company-name">TimeFlies Fashion</h3>
+        <p class="company-desc">Where style meets the moment. timefliesfashon.in curates contemporary fashion that speaks to the bold, the modern, and the expressive — designed for those who refuse to be ordinary.</p>
+        <span class="company-tag">Fashion · Lifestyle</span>
+      </a>
+
+      <!-- Company 4 -->
+      <a href="companies/mar-tech.html" class="company-card">
+        <div class="company-num">04</div>
+        <div class="company-icon">
+          <img src="images/tech-logo.png" alt="MAR Tech Logo" loading="lazy">
+        </div>
+        <h3 class="company-name">MAR Tech <span class="coming-soon-badge">Soon</span></h3>
+        <p class="company-desc">The digital engine powering the future. MAR Tech develops cutting-edge technology solutions, digital infrastructure, and intelligent platforms that propel the entire MAR Industries ecosystem forward.</p>
+        <span class="company-tag">Technology · Innovation</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<!-- ✅ FIX: Merged both vision sections into one clean section -->
+<section id="vision">
+  <div class="vision">
+    <div class="vision-left">
+      <p class="section-label">Our Principles</p>
+      <h2 class="section-title">Built on What Matters</h2>
+      <p class="section-body">Every company in our portfolio is guided by shared values that create lasting impact — for our customers, our communities, and our world.</p>
+    </div>
+    <div class="vision-right">
+      <div class="vision-item">
+        <div class="vi-icon">🌱</div>
+        <h4>Sustainable Growth</h4>
+        <p>We build for the long-term, investing in people, planet, and performance with equal care.</p>
+      </div>
+      <div class="vision-item">
+        <div class="vi-icon">🤝</div>
+        <h4>Community First</h4>
+        <p>Every venture is designed to empower the communities it serves, creating real-world value.</p>
+      </div>
+      <div class="vision-item">
+        <div class="vi-icon">💡</div>
+        <h4>Bold Innovation</h4>
+        <p>We embrace disruption, challenge convention, and push the boundaries of what's possible.</p>
+      </div>
+      <div class="vision-item">
+        <div class="vi-icon">🏆</div>
+        <h4>Uncompromising Quality</h4>
+        <p>From raw materials to final product, quality is not a standard — it is our identity.</p>
+      </div>
+      <div class="vision-item">
+        <div class="vi-icon">🏭</div>
+        <h4>Multi-Industry Strength</h4>
+        <p>Diversified business model ensures stability and growth across sectors.</p>
+      </div>
+      <div class="vision-item">
+        <div class="vi-icon">🚀</div>
+        <h4>Fast Growth Vision</h4>
+        <p>Built for expansion and market leadership across India and beyond.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ✅ FIX: Stats section moved OUTSIDE footer, "Target" label removed -->
+<div class="stats-section">
+  <p class="section-label" style="text-align:center;">Trusted &amp; Growing</p>
+  <h2 class="section-title" style="text-align:center;">MAR Industries by the Numbers</h2>
+  <div class="stats-row">
+    <div class="stats-item">
+      <h3>4+</h3>
+      <p>Active Businesses</p>
+    </div>
+    <div class="stats-item">
+      <h3>2024</h3>
+      <p>Year Founded</p>
+    </div>
+    <div class="stats-item">
+      <h3>∞</h3>
+      <p>Growth Ahead</p>
+    </div>
+    <div class="stats-item">
+      <h3>1</h3>
+      <p>Unified Vision</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Let's Build<br>Together</h2>
+      <p class="section-body" style="margin-bottom: 48px;">Whether you're a partner, investor, or customer — we'd love to hear from you. Reach out and let's start a conversation.</p>
+      <div style="display:flex; flex-direction:column; gap:24px;">
+        <div>
+          <p class="contact-detail-label">Email</p>
+          <!-- ✅ Added your real email as clickable mailto link -->
+          <p class="contact-detail-value"><a href="mailto:mareducation01@gmail.com">mareducation01@gmail.com</a></p>
+        </div>
+        <div>
+          <p class="contact-detail-label">Business Enquiries</p>
+          <p class="contact-detail-value"><a href="mailto:mareducation01@gmail.com">mareducation01@gmail.com</a></p>
+        </div>
+        <div>
+          <p class="contact-detail-label">Location</p>
+          <p class="contact-detail-value">Nagaon, Assam, India</p>
+        </div>
+        <div>
+          <p class="contact-detail-label">Instagram</p>
+          <p class="contact-detail-value"><a href="https://instagram.com/mar.in.co" target="_blank" rel="noopener noreferrer">@mar.in.co</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name">
+        </div>
+        <div class="form-field">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@email.com">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Interested In</label>
+        <select>
+          <option value="">Select a company or topic</option>
+          <option>MAR Industries (General)</option>
+          <option>Fresh Agro Veda</option>
+          <option>Rohman Pharmacy</option>
+          <option>TimeFlies Fashion</option>
+          <option>MAR Tech</option>
+          <option>Investment / Partnership</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Message</label>
+        <textarea rows="5" placeholder="Tell us what's on your mind..."></textarea>
+      </div>
+      <!-- ✅ FIX: Corrected broken button syntax -->
+      <button class="btn-submit" onclick="alert('Thank you! We will get back to you shortly.')">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL STRIP -->
+<div class="social-strip">
+  <div class="social-strip-inner">
+    <div>
+      <h3>Follow MAR Industries</h3>
+      <p>Stay connected across all our platforms</p>
+    </div>
+    <div class="social-icons-row">
+      <a class="social-pill" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        Facebook
+      </a>
+      <a class="social-pill" href="https://instagram.com/mar.in.co" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        Instagram
+      </a>
+      <a class="social-pill" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        X / Twitter
+      </a>
+      <a class="social-pill" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a class="social-pill" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.4 19.54C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="var(--darker)"/></svg>
+        YouTube
+      </a>
+      <a class="social-pill" href="mailto:mareducation01@gmail.com">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email Us
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<!-- ✅ FIX: Stats section removed from inside footer, footer is now clean -->
+<footer>
+  <div class="footer-logo">MAR <span style="font-size:0.65em;letter-spacing:0.2em;font-weight:400;color:var(--gold)">INDUSTRIES</span></div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#companies">Companies</a>
+    <a href="#vision">Vision</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p class="footer-copy">© 2026 MAR Industries · Md Ataur Rohman · Nagaon, Assam</p>
+</footer>
+
+<script>
+  // ✅ Hamburger menu toggle
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('active');
+  }
+  // Close menu when a nav link is clicked on mobile
+  function closeMenu() {
+    document.getElementById('navLinks').classList.remove('active');
+  }
+</script>
+
+</body>
+</html>
